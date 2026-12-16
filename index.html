@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>剛好學：課堂互動V2.5(阿翰plus2.6.1)</title>
+    <title>剛好學：課堂互動V2.5(阿翰plus2.5.8)</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1165,45 +1165,9 @@
         overflow: hidden; /* 確保內容不會溢出圓角外 */
     }
     /* === v2.5.8 修改：雲教室截圖小工具樣式 END === */
-            /* ===== v2.6.1 計分／分組／批改 樣式 ===== */
-        .score-footer { display:flex; align-items:center; justify-content:space-between; gap:.5rem; margin-top:.5rem; width:100%; }
-        .correct-toggle-btn { border:2px solid #cbd5e1; background:#fff; color:#334155; border-radius:.5rem; padding:.25rem .6rem; font-size:.85rem; font-weight:700; cursor:pointer; transition:all .15s ease; white-space:nowrap; }
-        .correct-toggle-btn:hover { border-color:#16a34a; color:#166534; }
-        .correct-toggle-btn.is-correct { background:#dcfce7; border-color:#16a34a; color:#166534; }
-        .score-chip { font-size:.8rem; font-weight:700; color:#b45309; background:#fef3c7; border-radius:9999px; padding:.15rem .5rem; white-space:nowrap; }
-        .student-status-item { cursor:pointer; }
-        .podium-medal { font-size:2rem; }
-        .lb-row { transition: background-color .15s ease; }
-        .lb-row:hover { background-color:#f8fafc; }
-        .score-float { position:absolute; top:34%; transform:translate(-50%,0); font-size:2.4rem; font-weight:900; color:#16a34a; text-shadow:0 2px 10px rgba(0,0,0,.25); animation:scoreFloatUp 1.6s ease-out forwards; white-space:nowrap; }
-        .score-float.neg { color:#dc2626; }
-        @keyframes scoreFloatUp {
-            0% { opacity:0; transform:translate(-50%,24px) scale(.6); }
-            15% { opacity:1; transform:translate(-50%,0) scale(1.08); }
-            100% { opacity:0; transform:translate(-50%,-90px) scale(1); }
-        }
-        body.has-score-bar #app-container { padding-top: 64px; }
-        .group-chip { display:inline-block; color:#fff; border-radius:9999px; padding:.1rem .5rem; font-size:.7rem; font-weight:700; white-space:nowrap; }
     </style>
 </head>
 <body class="flex items-center justify-center min-h-screen">
-
-<div id="student-score-bar" class="hidden fixed top-0 left-0 right-0 z-[900]">
-    <div class="flex items-center justify-between gap-3 bg-white/95 backdrop-blur shadow-md border-b border-gray-200 px-4 py-2 text-sm">
-        <div class="flex items-center gap-2 min-w-0">
-            <i class="fas fa-user-graduate text-blue-500"></i>
-            <span id="ssb-name" class="font-bold text-gray-800 truncate"></span>
-            <span id="ssb-group" class="hidden group-chip"></span>
-        </div>
-        <div class="flex items-center gap-4 whitespace-nowrap">
-            <span id="ssb-personal-wrap">⭐ 個人 <b id="ssb-total" class="text-amber-600 text-lg">0</b> 分</span>
-            <span id="ssb-group-wrap" class="hidden">🏷️ 小組 <b id="ssb-group-score" class="text-indigo-600 text-lg">0</b> 分</span>
-        </div>
-    </div>
-</div>
-<div id="student-grading-lock-banner" class="hidden fixed top-16 left-1/2 -translate-x-1/2 z-[950] bg-red-600 text-white px-6 py-3 rounded-lg shadow-lg text-lg font-bold">🔒 老師批改中，答案已鎖定無法修改</div>
-<div id="score-float-layer" class="fixed inset-0 pointer-events-none z-[960] overflow-hidden"></div>
-
 
     <div id="app-container" class="w-full max-w-4xl mx-auto p-4 md:p-6">
 
@@ -1254,7 +1218,7 @@
                 <p class="text-xs">App ID: <span id="app-id-display"></span> &nbsp;&bull;&nbsp; User ID: <span id="user-id-display"></span></p>
                 <div class="mt-2">
                     <a href="https://kentxchang.blogspot.tw" target="_blank" rel="noopener noreferrer" class="made-by-text !bg-white/50 !text-indigo-600 hover:!bg-white">
-                       Made by 阿剛老師V2.5(阿翰plus2.6.1)
+                       Made by 阿剛老師V2.5(阿翰plus2.5.8)
                     </a>
                 </div>
             </div>
@@ -1342,14 +1306,7 @@
                     </button>
                 </div>
                 
-                <div class="w-full max-w-lg mx-auto mb-4 grid grid-cols-2 gap-2">
-                    <button id="open-scoring-settings-btn" class="btn bg-amber-500 hover:bg-amber-600 !w-full text-base h-11 px-3 py-2 flex items-center justify-center">🧮 計分與分組設定</button>
-                    <button id="open-leaderboard-btn" class="btn bg-yellow-500 hover:bg-yellow-600 !w-full text-base h-11 px-3 py-2 flex items-center justify-center">🏆 積分排行榜</button>
-                    <button id="export-scores-csv-btn" class="btn btn-green !w-full text-base h-11 px-3 py-2 flex items-center justify-center">📥 匯出積分 CSV</button>
-                    <button id="reset-scores-btn" class="btn btn-red !w-full text-base h-11 px-3 py-2 flex items-center justify-center">♻️ 重置全部積分</button>
-                </div>
-                
-<div class="mt-auto pt-4 border-t w-full max-w-lg mx-auto flex flex-col items-center">
+                <div class="mt-auto pt-4 border-t w-full max-w-lg mx-auto flex flex-col items-center">
                     <div class="flex gap-4 mb-4">
                     <button id="open-upload-choice-btn" class="btn btn-purple !w-auto text-base h-11 px-4 py-2 flex items-center justify-center cursor-pointer">
                         <i class="fas fa-upload mr-2"></i> 設定繪圖背景 (上傳/截圖) 🖼️
@@ -1412,29 +1369,10 @@
                      <button id="view-questions-btn" class="btn bg-indigo-600 hover:bg-indigo-700 !w-auto text-sm hidden">查看題目 📝</button>
                      <button id="view-reading-questions-btn" class="btn bg-red-600 hover:bg-red-700 !w-auto text-sm hidden">顯示題目 📖</button>
                      <button id="download-responses-btn" class="btn btn-green !w-auto text-sm hidden">下載回應 📥</button>
-                     <button id="open-leaderboard-monitor-btn" class="btn bg-yellow-500 hover:bg-yellow-600 !w-auto text-sm">🏆 排行榜</button>
-                     <button id="open-scoring-settings-monitor-btn" class="btn bg-amber-500 hover:bg-amber-600 !w-auto text-sm">🧮 計分/分組</button>
-                     
-<button id="end-interaction-btn" class="btn btn-red !w-auto text-sm">結束互動 🛑</button>
+                     <button id="end-interaction-btn" class="btn btn-red !w-auto text-sm">結束互動 🛑</button>
                  </div>
             </div>
-            <div id="grading-toolbar" class="hidden bg-white border border-gray-200 rounded-lg p-3 mb-3">
-                <div class="flex flex-wrap items-center gap-2">
-                    <span class="text-sm font-bold text-gray-700">🧑‍🏫 批改工具</span>
-                    <button id="grade-all-correct-btn" class="btn btn-green !w-auto text-sm h-9 px-3 py-1">一鍵全選答對 ✅</button>
-                    <button id="grade-clear-all-btn" class="btn bg-gray-500 hover:bg-gray-600 !w-auto text-sm h-9 px-3 py-1">一鍵全部取消 ↩️</button>
-                    <button id="grade-by-key-full-btn" class="hidden btn bg-purple-600 hover:bg-purple-700 !w-auto text-sm h-9 px-3 py-1">依題目正解批次標記全對 🎯</button>
-                    <span id="grading-lock-indicator" class="hidden text-sm font-bold text-red-600">🔒 批改中：學生端作答已鎖定（按「恢復回覆」可解鎖）</span>
-                </div>
-                <div id="grade-key-wrap" class="hidden mt-2">
-                    <div class="flex flex-wrap items-center gap-2">
-                        <span class="text-sm text-gray-700">指定正確答案（相符→答對，不符→取消答對）：</span>
-                        <span id="grade-key-buttons" class="flex gap-2"></span>
-                    </div>
-                </div>
-            </div>
-            
-<div id="student-responses-container" class="bg-gray-100 p-4 rounded-lg h-96 overflow-y-auto grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4">
+            <div id="student-responses-container" class="bg-gray-100 p-4 rounded-lg h-96 overflow-y-auto grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4">
                 <p class="text-gray-500 text-center col-span-full">正在等待學生作答...</p>
             </div>
             
@@ -1457,13 +1395,7 @@
             </div>
         </div>
         
-        <div id="student-group-view" class="hidden text-center">
-            <h2 class="text-3xl font-bold text-gray-800 mb-2">請選擇你的小組</h2>
-            <p class="text-gray-500 mb-6">選定後即可進入教室；若重新加入同名同學，會自動帶回原本的組別與積分。</p>
-            <div id="student-group-buttons" class="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-3xl mx-auto"></div>
-        </div>
-        
-<div id="student-waiting-view" class="text-center hidden">
+        <div id="student-waiting-view" class="text-center hidden">
              <h2 id="student-welcome-msg" class="text-3xl font-bold text-gray-800 mb-6"></h2>
              <div class="flex items-center justify-center space-x-3 text-xl text-gray-600">
                 <i class="fas fa-spinner fa-spin"></i>
@@ -1723,80 +1655,6 @@
         </div>
     </div>
 </div>
-    <!-- ===== v2.6.1 計分與分組設定 ===== -->
-    <div id="scoring-settings-modal" class="magnified-image-modal hidden">
-        <div id="scoring-settings-modal-content" class="magnified-image-modal-content" style="max-width: 920px; width: 95%;">
-            <button id="scoring-settings-modal-close-btn" class="magnified-image-modal-close">×</button>
-            <h4 class="text-2xl font-bold mb-4 text-gray-800 text-center">🧮 計分與分組設定</h4>
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 w-full">
-                <div class="bg-amber-50 border rounded-lg p-4 space-y-3">
-                    <h5 class="font-bold text-gray-800">📊 計分規則</h5>
-                    <label class="flex items-center gap-2 font-medium"><input type="checkbox" id="scoring-enabled-checkbox" class="h-5 w-5"> 啟用計分系統（預設開啟）</label>
-                    <label class="flex items-center gap-2 font-medium">送出答案 +<input type="number" id="score-submit-pts" min="0" step="1" value="1" class="w-20 border rounded p-1">分（每回合最多一次）</label>
-                    <label class="flex items-center gap-2 font-medium">老師標記答對 +<input type="number" id="score-correct-pts" min="0" step="1" value="2" class="w-20 border rounded p-1">分</label>
-                    <label class="flex items-center gap-2 text-sm"><input type="checkbox" id="score-count-feedback-checkbox" class="h-5 w-5"> 感受／投票模式也計入作答分（預設關閉，僅作答類題型自動給分）</label>
-                </div>
-                <div class="bg-indigo-50 border rounded-lg p-4 space-y-3">
-                    <h5 class="font-bold text-gray-800">👥 分組設定</h5>
-                    <label class="flex items-center gap-2 font-medium"><input type="checkbox" id="group-enabled-checkbox" class="h-5 w-5"> 開啟分組（預設關閉）</label>
-                    <div class="flex flex-wrap gap-3 items-center">
-                        <label class="text-sm font-bold">組數
-                            <select id="group-count-select" class="border rounded p-1 ml-1"></select>
-                        </label>
-                        <label class="text-sm font-bold">小組計分
-                            <select id="group-method-select" class="border rounded p-1 ml-1">
-                                <option value="weighted">方案B：人數加權補正（預設）</option>
-                                <option value="average">小組平均分制</option>
-                                <option value="total">純總分制</option>
-                            </select>
-                        </label>
-                    </div>
-                    <div id="group-names-container" class="space-y-2 max-h-44 overflow-y-auto"></div>
-                </div>
-            </div>
-            <div id="group-formula-hint" class="text-xs text-gray-600 bg-gray-50 rounded p-2 mt-3 w-full">
-                加權補正公式：小組加權分數 = 組內成員總分 × (所有非空組別中的最大組人數 ÷ 該組人數)。結果會在排行榜與學生端顯示原始總分、人數與倍率（例如 ×1.25）。
-            </div>
-            <div class="w-full mt-3 bg-white border rounded-lg p-3">
-                <h5 class="font-bold text-gray-800 mb-2">🔀 分組管理（換組後，個人分數跟著學生走）</h5>
-                <div id="group-manage-list" class="max-h-48 overflow-y-auto space-y-1"></div>
-            </div>
-            <div class="flex flex-wrap justify-center gap-3 mt-4">
-                <button id="save-scoring-settings-btn" class="btn btn-primary !w-auto px-6 py-2 text-base">儲存設定 💾</button>
-                <button id="export-scores-csv-modal-btn" class="btn btn-green !w-auto px-6 py-2 text-base">一鍵匯出積分 CSV 📥</button>
-                <button id="reset-scores-modal-btn" class="btn btn-red !w-auto px-6 py-2 text-base">重置全部積分 ♻️</button>
-                <button id="cancel-scoring-settings-btn" class="btn bg-gray-500 hover:bg-gray-600 !w-auto px-6 py-2 text-base">關閉</button>
-            </div>
-        </div>
-    </div>
-
-    <div id="leaderboard-modal" class="magnified-image-modal hidden">
-        <div id="leaderboard-modal-content" class="magnified-image-modal-content" style="max-width: 1000px; width: 95%;">
-            <button id="leaderboard-modal-close-btn" class="magnified-image-modal-close">×</button>
-            <h4 class="text-3xl font-bold mb-2 text-gray-800 text-center">🏆 即時積分排行榜</h4>
-            <div class="flex justify-center gap-3 mb-4">
-                <button id="lb-tab-personal" class="btn bg-blue-600 hover:bg-blue-700 !w-auto px-5 py-2 text-base">個人排行</button>
-                <button id="lb-tab-group" class="btn bg-gray-500 hover:bg-gray-600 !w-auto px-5 py-2 text-base">小組排行</button>
-            </div>
-            <div id="leaderboard-podium" class="flex justify-center items-end gap-6 mb-4"></div>
-            <div id="leaderboard-list" class="space-y-2 w-full max-h-96 overflow-y-auto"></div>
-        </div>
-    </div>
-
-    <div id="score-manage-modal" class="magnified-image-modal hidden">
-        <div class="magnified-image-modal-content" style="max-width: 520px; width: 95%;">
-            <button id="score-manage-modal-close-btn" class="magnified-image-modal-close">×</button>
-            <h4 id="score-manage-title" class="text-2xl font-bold mb-3 text-gray-800 text-center">學生積分</h4>
-            <div id="score-manage-body" class="w-full"></div>
-            <div class="flex items-center gap-2 mt-4 w-full justify-center flex-wrap">
-                <button data-sm-delta="1" class="btn btn-green !w-auto px-4 py-2 text-base">+1</button>
-                <button data-sm-delta="-1" class="btn btn-red !w-auto px-4 py-2 text-base">-1</button>
-                <input id="score-manage-custom" type="number" placeholder="自訂分數" class="border rounded p-2 w-28">
-                <button id="score-manage-custom-btn" class="btn btn-primary !w-auto px-4 py-2 text-base">套用加減</button>
-            </div>
-        </div>
-    </div>
-
     <div id="message-box" class="fixed top-4 left-1/2 -translate-x-1/2 px-6 py-3 rounded-lg shadow-lg hidden z-50 transition-all duration-300 transform" role="alert">
         <p id="message-content"></p>
         <button id="close-message-btn" class="absolute top-1 right-2 text-white text-xl leading-none">×</button>
@@ -2504,7 +2362,7 @@
         // Import Firebase SDK functions.
         import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
         import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js"; // Added signOut
-        import { getFirestore, doc, setDoc, onSnapshot, collection, deleteDoc, getDoc, getDocs, updateDoc, writeBatch, runTransaction } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+        import { getFirestore, doc, setDoc, onSnapshot, collection, deleteDoc, getDoc, getDocs, updateDoc, writeBatch } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
         // --- Global Variables ---
 		// === v2.5.6 新增：雲教室截圖小工具全域變數 ===
@@ -2663,8 +2521,7 @@ async function geminiFetch(payload, key) {
             studentName: document.getElementById('student-name-view'),
             studentWaiting: document.getElementById('student-waiting-view'),
             studentInteraction: document.getElementById('student-interaction-view'),
-            studentPeerReview: document.getElementById('student-peer-review-view'),
-            studentGroup: document.getElementById('student-group-view'), // NEW VIEW
+            studentPeerReview: document.getElementById('student-peer-review-view'), // NEW VIEW
         };
 
         const interactionUIs = {
@@ -3541,7 +3398,6 @@ function updateStudentStatusList() {
         
         const item = document.createElement('div');
         item.className = 'student-status-item';
-        item.dataset.name = name;
         // V1.1.0 新結構：圖示 + 姓名
         item.innerHTML = `
             <span class="${statusClass}">${icon}</span>
@@ -3803,17 +3659,12 @@ function updateStudentStatusList() {
                     lastSelectedStudentCard = null; // Clear highlight on monitor view
                 }
 
-                // v2.6.1：每次切換互動模式建立新回合 ID（防刷分）並解除批改鎖定
-                currentRoundId = 'r' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
-                gradingLocked = false;
                 // Prepare data payload for Firestore.
                 const payload = { 
                     active_mode: mode,
                     backgroundImage: teacherUploadedBackgroundImageDataURL || null,
                     teacherId: userId, // Store teacher ID
-                    isPaused: isResponsePaused, // Use current local pause state
-                    roundId: currentRoundId,
-                    gradingLocked: false
+                    isPaused: isResponsePaused // Use current local pause state
                 };
 
                 // MODIFIED: Add combined dispatch settings if in that mode.
@@ -3860,7 +3711,6 @@ function updateStudentStatusList() {
                 }
 
                 await setDoc(controlRef, payload, { merge: true });
-                renderGradeToolbarV261(mode);
 
                 // Handle student responses listener based on mode
                 if (studentResponsesUnsubscribe) {
@@ -3906,7 +3756,6 @@ function updateStudentStatusList() {
                     studentName = null; // Clear student's name
                     document.getElementById('user-id-display').textContent = userId; // Reset user ID display
                     showMessage('老師已結束課程，請重新選擇角色。', 'info');
-                    stopScoringListenersV261(); gradingLocked = false; currentRoundId = null; updateStudentScoreBarV261();
                     showView('entry'); // Go back to the initial entry screen
                     // Unsubscribe from student responses and presence if they were active
                     if (studentResponsesUnsubscribe) {
@@ -3929,8 +3778,6 @@ function updateStudentStatusList() {
                 const newIsResponsePaused = data.isPaused || false;
                 const newBackgroundImage = data.backgroundImage || null;
                 const newMultipleChoiceQuestions = data.multiple_choice_questions || null;
-                currentRoundId = data.roundId || null;
-                gradingLocked = data.gradingLocked === true;
 
                 // Determine if the interaction mode itself has changed
                 const modeChanged = (currentInteractionMode !== newMode);
@@ -3952,7 +3799,6 @@ function updateStudentStatusList() {
                 if (currentInteractionMode === 'waiting') {
                     showView('studentWaiting');
                     studentPauseOverlay.classList.add('hidden'); // Hide overlay in waiting view
-                    gradingLocked = false; updateStudentLockBannerV261();
                 } else {
                     showView('studentInteraction');
 
@@ -3973,8 +3819,7 @@ function updateStudentStatusList() {
                         toggleStudentInteractionElements(true); // Disable elements if paused
                     } else {
                         studentPauseOverlay.classList.add('hidden');
-                        toggleStudentInteractionElements(gradingLocked); // Enable elements if not paused（批改鎖定時維持禁用）
-                        updateStudentLockBannerV261();
+                        toggleStudentInteractionElements(false); // Enable elements if not paused
                     }
 
                     // Specific UI updates that need to happen on every snapshot change
@@ -4152,17 +3997,17 @@ function updateStudentStatusList() {
          * (Student) Submits the answer to Firestore.
          * @param {string | object} answer - The student's answer.
          */
-        async function submitAnswerRaw(answer) {
+        async function submitAnswer(answer) {
             // NEW: Prevent submission if paused
             if (isResponsePaused) {
                 showMessage('老師已暫停回覆，無法送出答案。', 'error');
-                return false;
+                return;
             }
 
             if (!studentName || !userId || !classroomCode) {
                 console.error("Student name, User ID, or Classroom Code not set. Cannot submit answer.");
                 showMessage("學生姓名、用戶ID或教室代碼未設定，無法送出答案。", "error");
-                return false;
+                return;
             }
             // Use classroomCode in the Firestore path
             const studentRef = doc(db, 'artifacts', baseAppId, 'public', 'data', 'classrooms', classroomCode, 'studentResponses', studentName);
@@ -4174,11 +4019,9 @@ function updateStudentStatusList() {
                 }, { merge: true });
                 console.log(`[Student] ${studentName} submitted answer:`, answer);
                 showMessage('回答已送出！', 'success');
-                return true;
             } catch (error) {
                 console.error("送出答案失敗:", error);
                 showMessage("送出答案失敗，請檢查網路連線。", "error");
-                return false;
             }
         }
         
@@ -4400,7 +4243,6 @@ function updateStudentStatusList() {
                     }
                 });
 
-                responses.forEach((st, i) => { const cardEl = container.children[i]; if (cardEl && GRADABLE_MODES_V261.includes(mode)) cardEl.appendChild(buildGradeFooterV261(st)); });
                 allStudentResponses = responses;
 
                 // 【V2.5.5 關鍵修正】處理完所有學生的回饋後，在這裡統一更新畫面！
@@ -4434,8 +4276,6 @@ function updateStudentStatusList() {
          * This listener should be persistent as long as the teacher is in the classroom.
          */
         function listenToClassroomPresence() {
-            listenToScoresV261();
-            listenToScoringConfigV261();
             // Only set up the listener if it's not already active
             if (classroomPresenceUnsubscribe) {
                 console.log("Presence listener already active. Skipping re-subscription.");
@@ -6115,8 +5955,6 @@ function updateStudentStatusList() {
                         await deleteDoc(doc.ref);
                     }
 
-                    stopScoringListenersV261(); gradingLocked = false; currentRoundId = null;
-                    await clearScoringDataV261(classroomCode).catch(err => console.error('[Scores] 清空失敗', err));
                     const settingsDocRef = doc(db, 'artifacts', baseAppId, 'public', 'data', 'classrooms', classroomCode, 'settings', 'control');
                     await deleteDoc(settingsDocRef); // Delete the control document
                     
@@ -6207,12 +6045,12 @@ function updateStudentStatusList() {
             if (isResponsePaused) {
                 togglePauseBtn.classList.remove('bg-gray-500', 'hover:bg-gray-600');
                 togglePauseBtn.classList.add('bg-red-500', 'hover:bg-red-600');
-                togglePauseBtnText.textContent = gradingLocked ? '解除批改鎖定 🔓' : '恢復回覆';
+                togglePauseBtnText.textContent = '恢復回覆';
                 togglePauseBtn.querySelector('i').classList.replace('fa-pause', 'fa-play');
             } else {
                 togglePauseBtn.classList.remove('bg-red-500', 'hover:bg-red-600');
                 togglePauseBtn.classList.add('bg-gray-500', 'hover:bg-gray-600');
-                togglePauseBtnText.textContent = gradingLocked ? '解除批改鎖定 🔓' : '暫停回覆';
+                togglePauseBtnText.textContent = '暫停回覆';
                 togglePauseBtn.querySelector('i').classList.replace('fa-play', 'fa-pause');
             }
         }
@@ -6493,9 +6331,12 @@ function updateStudentStatusList() {
                         studentName = name;
                         document.getElementById('user-id-display').textContent = `${userId} (${studentName})`;
                         document.getElementById('student-welcome-msg').textContent = `你好，${studentName}！`;
-                        const gi = await resolveStudentGroupV261(studentName);
-                        if (gi.needPick) { await enterGroupPickV261(); }
-                        else { await ensureScoreDocV261(studentName, gi.group === null ? undefined : gi.group); await finalizeStudentEntryV261(); }
+                        listenToInteractionMode();
+                        listenToPeerReviewStatus(); // NEW: Listen for peer review status
+                        showView('studentWaiting');
+                        // Set student presence using the specific classroomCode
+                        const presenceRef = doc(db, 'artifacts', baseAppId, 'public', 'data', 'classrooms', classroomCode, 'presence', userId);
+                        await setDoc(presenceRef, { name: studentName, timestamp: new Date() }, { merge: true });
                     } else {
                         showMessage('教室代碼不存在或老師尚未開啟教室！', 'error');
                     }
@@ -6504,8 +6345,6 @@ function updateStudentStatusList() {
                     showMessage("進入教室失敗，請檢查網路連線或教室代碼。", "error");
                 }
             });
-
-            wireV261Events();
 
             // Teacher mode selection.
             // MODIFIED: B button now opens a menu with Choice/Sequencing/Matching options
@@ -6669,7 +6508,7 @@ function updateStudentStatusList() {
                         return;
                     }
                     const answer = e.currentTarget.dataset.answer;
-                    if (!(await submitAnswer(answer))) return;
+                    await submitAnswer(answer);
                     e.currentTarget.closest('div').querySelectorAll('.answer-btn').forEach(b => {
                         b.disabled = true;
                         b.classList.add('btn-gray');
@@ -6687,7 +6526,7 @@ function updateStudentStatusList() {
                     return;
                 }
                 const text = document.getElementById('text-input-area').value;
-                if (!(await submitAnswer(text))) return;
+                await submitAnswer(text);
                 e.currentTarget.disabled = true;
                 e.currentTarget.classList.replace('btn-primary', 'btn-gray');
             });
@@ -6700,7 +6539,7 @@ function updateStudentStatusList() {
                         return;
                     }
                     const answer = e.currentTarget.dataset.answer;
-                    if (!(await submitAnswer(answer))) return;
+                    await submitAnswer(answer);
                     
                     // 點擊後禁用所有按鈕，提供視覺回饋
                     e.currentTarget.closest('#interaction-feedback').querySelectorAll('.answer-btn').forEach(b => {
@@ -6720,7 +6559,7 @@ function updateStudentStatusList() {
                     return;
                 }
                 const dataUrl = canvas.toDataURL('image/jpeg', JPEG_QUALITY);
-                if (!(await submitAnswer(dataUrl))) return;
+                await submitAnswer(dataUrl);
                 e.currentTarget.disabled = true;
                 e.currentTarget.classList.replace('btn-primary', 'btn-gray');
             });
@@ -6733,7 +6572,7 @@ function updateStudentStatusList() {
                 }
                 const container = document.getElementById('sequencing-items-container');
                 const items = Array.from(container.children).map(item => item.dataset.text);
-                if (!(await submitAnswer(JSON.stringify(items)))) return;
+                await submitAnswer(JSON.stringify(items));
                 e.currentTarget.disabled = true;
                 e.currentTarget.classList.replace('btn-primary', 'btn-gray');
                 showMessage('答案已送出！', 'success');
@@ -6760,7 +6599,7 @@ function updateStudentStatusList() {
                     return;
                 }
 
-                if (!(await submitAnswer(JSON.stringify(matches)))) return;
+                await submitAnswer(JSON.stringify(matches));
                 e.currentTarget.disabled = true;
                 e.currentTarget.classList.replace('btn-primary', 'btn-gray');
                 showMessage('答案已送出！', 'success');
@@ -7175,7 +7014,7 @@ function updateStudentStatusList() {
                     return;
                 }
                 if (audioDataURL) {
-                    if (!(await submitAnswer(audioDataURL))) return;
+                    await submitAnswer(audioDataURL);
                     submitRecordingBtn.disabled = true;
                     submitRecordingBtn.classList.replace('btn-primary', 'btn-gray');
                 } else {
@@ -7184,7 +7023,7 @@ function updateStudentStatusList() {
             });
 
             // NEW: Toggle Pause Button Event Listener
-            togglePauseBtn.addEventListener('click', handlePauseButtonClickV261);
+            togglePauseBtn.addEventListener('click', toggleResponsePause);
 
 
             // End Class Session Buttons.
@@ -7548,7 +7387,7 @@ function updateStudentStatusList() {
                     return;
                 }
 
-                if (!(await submitAnswer(studentAnswers))) return;
+                await submitAnswer(studentAnswers);
                 
                 // NEW: 更新UI顯示已提交狀態
                 e.currentTarget.disabled = true;
@@ -8273,9 +8112,6 @@ function updateStudentStatusList() {
                             // NEW: Load custom multiple choice questions from Firestore
                             currentMultipleChoiceQuestions = docSnap.data().multiple_choice_questions || null;
                             customMultipleChoiceQuestions = currentMultipleChoiceQuestions || []; // Sync for teacher UI
-                            currentRoundId = docSnap.data().roundId || null;
-                            gradingLocked = docSnap.data().gradingLocked === true;
-                            renderGradeToolbarV261(docSnap.data().active_mode || 'waiting');
                         } else {
                             isResponsePaused = false; // Default to not paused if control doc doesn't exist
                             // dispatchSettings remains at its default or loaded localStorage value
@@ -8375,7 +8211,7 @@ function updateStudentStatusList() {
                 // Submit the quick answer to Firebase
                 const response = `搶答成功：${studentName}`;
                 console.log('Submitting quick answer:', response);
-                if (!(await submitAnswer(response))) return;
+                await submitAnswer(response);
                 console.log('Quick answer submitted successfully');
 
                 // Show success message
@@ -8973,7 +8809,6 @@ function updateStudentStatusList() {
          */
         async function submitQuickPollVote(option) {
             if (!classroomCode || !studentName) return;
-            if (gradingLocked) { showMessage('🔒 老師批改中，答案已鎖定無法修改', 'error'); return; }
 
             const pollKey = `quickPoll_${classroomCode}_${quickPollData.timestamp}`;
 
@@ -9004,7 +8839,6 @@ function updateStudentStatusList() {
 
                 // Mark as voted in localStorage
                 localStorage.setItem(pollKey, 'true');
-                await awardSubmitPointsV261(studentName, 'quick_poll');
 
                 // Hide options, show success message
                 document.getElementById('quick-poll-options-container').classList.add('hidden');
@@ -9303,7 +9137,7 @@ function updateStudentStatusList() {
                 return;
             }
 
-            if (!(await submitAnswer(JSON.stringify(answers)))) return;
+            await submitAnswer(JSON.stringify(answers));
             showMessage('答案已提交！', 'success');
             document.getElementById('submit-reading-btn').disabled = true;
 
@@ -9624,751 +9458,7 @@ ${existingText}
             }
         }
 
-        // ===================== v2.6.1 計分 / 分組 / 批改 核心 =====================
-const GROUP_PALETTE_V261 = ['#ef4444','#3b82f6','#22c55e','#f59e0b','#a855f7','#14b8a6','#ec4899','#64748b'];
-const GRADABLE_MODES_V261 = ['true_false','multiple_choice','text_input','drawing','recording','reading_comprehension','quick_answer','sequencing','matching'];
-let currentRoundId = null;          // 目前回合識別（由 control.roundId 同步）
-let gradingLocked = false;          // 批改鎖定（老師端與學生端共用旗標）
-let scoringConfig = normalizeScoringConfig({});
-let scoresCache = {};               // 教室積分快照 { 姓名: scoreDoc }
-let scoresUnsubscribe = null, scoresListenerCode = null;
-let scoringCfgUnsubscribe = null, scoringCfgListenerCode = null;
-let scoreManageTarget = null;
-let groupPickPresenceUnsub = null;
-let studentPresenceNames = [];
-let scoreBarTimer = null;
-let lbTabV261 = 'personal';
-
-function clampIntV261(v, def) { const n = parseInt(v, 10); return (isNaN(n) || n < 0) ? def : n; }
-function normalizeScoringConfig(raw) {
-    const r = raw || {};
-    const N = Math.min(8, Math.max(2, clampIntV261(r.groupCount, 4)));
-    const names = [], colors = [];
-    for (let i = 0; i < N; i++) {
-        names.push((Array.isArray(r.groupNames) && r.groupNames[i]) ? String(r.groupNames[i]) : `第 ${i + 1} 組`);
-        colors.push((Array.isArray(r.groupColors) && r.groupColors[i]) ? String(r.groupColors[i]) : GROUP_PALETTE_V261[i]);
-    }
-    return {
-        enabled: r.enabled !== false,
-        submitPts: clampIntV261(r.submitPts, 1),
-        correctPts: clampIntV261(r.correctPts, 2),
-        countFeedback: !!r.countFeedback,
-        groupEnabled: !!r.groupEnabled,
-        groupCount: N, groupNames: names, groupColors: colors,
-        groupMethod: ['weighted', 'average', 'total'].includes(r.groupMethod) ? r.groupMethod : 'weighted'
-    };
-}
-function escHtmlV261(s) { return String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
-function fmtScoreV261(x) { return Number.isInteger(x) ? String(x) : Number(x).toFixed(1); }
-function personalTotalV261(d) { return d ? (d.submitPts || 0) + (d.correctPts || 0) + (d.manualPts || 0) : 0; }
-function defaultScoreDocV261(name) { return { name, group: null, attempts: 0, correctCount: 0, submitPts: 0, correctPts: 0, manualPts: 0, rounds: {} }; }
-function closeModalV261(id) { const el = document.getElementById(id); if (el) el.classList.add('hidden'); }
-
-function scoresColRefV261() { return collection(db, 'artifacts', baseAppId, 'public', 'data', 'classrooms', classroomCode, 'scores'); }
-function scoreDocRefV261(name) { return doc(db, 'artifacts', baseAppId, 'public', 'data', 'classrooms', classroomCode, 'scores', name); }
-function scoringCfgRefV261() { return doc(db, 'artifacts', baseAppId, 'public', 'data', 'classrooms', classroomCode, 'settings', 'scoring'); }
-function responseRefV261(name) { return doc(db, 'artifacts', baseAppId, 'public', 'data', 'classrooms', classroomCode, 'studentResponses', name); }
-function controlRefV261() { return doc(db, 'artifacts', baseAppId, 'public', 'data', 'classrooms', classroomCode, 'settings', 'control'); }
-
-/** 確保學生積分文件存在；group 有值且目前未分組時才寫入組別（保留既有組別） */
-async function ensureScoreDocV261(name, group) {
-    if (!classroomCode || !name) return null;
-    const ref = scoreDocRefV261(name);
-    return await runTransaction(db, async (tx) => {
-        const snap = await tx.get(ref);
-        const d = snap.exists() ? { ...defaultScoreDocV261(name), ...snap.data() } : defaultScoreDocV261(name);
-        let changed = !snap.exists();
-        if (group !== undefined && group !== null && (d.group === null || d.group === undefined)) { d.group = group; changed = true; }
-        if (changed) tx.set(ref, { ...d, name });
-        return d.group === undefined ? null : d.group;
-    });
-}
-
-/** 學生送出答案後領取「送出答案分」；同一回合（roundId）只會領一次 */
-async function awardSubmitPointsV261(name, modeOverride) {
-    if (!classroomCode || !name || !currentRoundId) return;
-    const mode = modeOverride || currentInteractionMode;
-    const isSurvey = (mode === 'feedback' || mode === 'quick_poll');
-    const eligible = scoringConfig.enabled && (!isSurvey || scoringConfig.countFeedback);
-    const countsAttempt = !isSurvey;
-    const roundId = currentRoundId;
-    const pts = eligible ? scoringConfig.submitPts : 0;
-    const ref = scoreDocRefV261(name);
-    try {
-        await runTransaction(db, async (tx) => {
-            const snap = await tx.get(ref);
-            const d = snap.exists() ? { ...defaultScoreDocV261(name), ...snap.data() } : defaultScoreDocV261(name);
-            const rounds = { ...(d.rounds || {}) };
-            if (rounds[roundId] && rounds[roundId].s !== undefined) return; // 本回合已領取，防刷分
-            rounds[roundId] = { ...(rounds[roundId] || {}), s: pts };
-            tx.set(ref, { ...d, name, rounds, attempts: (d.attempts || 0) + (countsAttempt ? 1 : 0), submitPts: (d.submitPts || 0) + pts });
-        });
-    } catch (e) { console.error('[Score] 送出答案分寫入失敗', e); }
-}
-
-/** 老師端：批改開始即自動鎖定本題作答 */
-async function ensureGradingLockV261() {
-    if (gradingLocked || !classroomCode) return;
-    gradingLocked = true;
-    updateGradingUIV261();
-    try { await setDoc(controlRefV261(), { gradingLocked: true }, { merge: true }); }
-    catch (e) { console.error('[Grading] 鎖定失敗', e); showMessage('批改鎖定寫入失敗，請檢查網路。', 'error'); }
-}
-
-/** 設定某學生本回合答對狀態（冪等：重複點擊不會重複加分；取消時扣回原本給的答對分） */
-async function setCorrectMarkV261(name, want) {
-    if (!classroomCode || !name) return false;
-    const roundId = currentRoundId;
-    if (!roundId) { showMessage('找不到目前回合，請重新切換互動模式後再批改。', 'error'); return false; }
-    await ensureGradingLockV261();
-    const cfg = scoringConfig;
-    const ref = scoreDocRefV261(name);
-    await runTransaction(db, async (tx) => {
-        const snap = await tx.get(ref);
-        const d = snap.exists() ? { ...defaultScoreDocV261(name), ...snap.data() } : defaultScoreDocV261(name);
-        const rounds = { ...(d.rounds || {}) };
-        const cur = rounds[roundId] || {};
-        if ((cur.ok === true) === want) return;
-        let correctPts = d.correctPts || 0;
-        let correctCount = d.correctCount || 0;
-        if (want) {
-            const pts = cfg.enabled ? cfg.correctPts : 0;
-            correctPts += pts; correctCount += 1;
-            rounds[roundId] = { ...cur, ok: true, c: pts };
-        } else {
-            correctPts -= (cur.c || 0);
-            correctCount = Math.max(0, correctCount - 1);
-            rounds[roundId] = { ...cur, ok: false, c: 0 };
-        }
-        tx.set(ref, { ...d, name, rounds, correctPts, correctCount });
-    });
-    try { await updateDoc(responseRefV261(name), { markedCorrect: !!want }); } catch (e) { /* 學生尚未送出時略過 */ }
-    return true;
-}
-
-async function onToggleCorrectClickV261(name, want) {
-    const ok = await setCorrectMarkV261(name, want);
-    if (ok) showMessage(want ? `${name} 已標記答對${scoringConfig.enabled ? `（+${scoringConfig.correctPts} 分）` : ''}` : `${name} 已取消答對（已扣回答對分）`, want ? 'success' : 'info');
-}
-
-async function batchMarkV261(list) {
-    if (!list.length) return showMessage('目前沒有可批改的學生作答。', 'info');
-    await ensureGradingLockV261();
-    await Promise.all(list.map(x => setCorrectMarkV261(x.name, x.want)));
-    showMessage(`批改完成，共處理 ${list.length} 位學生`, 'success');
-}
-
-/** 依題型標準答案判斷學生是否全對（自訂選擇、閱讀、排序、配對） */
-function isFullyCorrectV261(s) {
-    try {
-        if (currentInteractionMode === 'multiple_choice' && currentMultipleChoiceQuestions) {
-            const arr = Array.isArray(s.answer) ? s.answer : [];
-            return currentMultipleChoiceQuestions.every((q, i) => arr.some(a => a.qIndex === i && String(a.ans) === String(q.correctAnswer)));
-        }
-        if (currentInteractionMode === 'reading_comprehension') {
-            const qs = (readingComprehensionData && readingComprehensionData.questions) || [];
-            const arr = typeof s.answer === 'string' ? JSON.parse(s.answer) : (Array.isArray(s.answer) ? s.answer : []);
-            return qs.length > 0 && qs.every((q, i) => Number(arr[i]) === Number(q.correctAnswer));
-        }
-        if (currentInteractionMode === 'sequencing') {
-            const arr = JSON.parse(s.answer);
-            const key = (sequencingData && sequencingData.correctOrder) || [];
-            return Array.isArray(arr) && key.length > 0 && arr.length === key.length && arr.every((t, i) => t === key[i]);
-        }
-        if (currentInteractionMode === 'matching') {
-            const arr = JSON.parse(s.answer);
-            const pairs = (matchingData && matchingData.pairs) || [];
-            return Array.isArray(arr) && pairs.length > 0 && arr.length === pairs.length &&
-                arr.every(m => pairs.some(p => p.left === m.left && p.right === m.right));
-        }
-    } catch (e) { return false; }
-    return false;
-}
-
-/** 學生端：送出前再次確認未被批改鎖定，送出成功後領取送出答案分 */
-async function submitAnswer(answer) {
-    if (gradingLocked) { showMessage('🔒 老師批改中，答案已鎖定無法修改', 'error'); return false; }
-    if (classroomCode) {
-        try {
-            const c = await getDoc(controlRefV261());
-            if (c.exists() && c.data().gradingLocked === true) {
-                gradingLocked = true; updateStudentLockBannerV261();
-                showMessage('🔒 老師批改中，答案已鎖定無法修改', 'error');
-                return false;
-            }
-        } catch (e) { console.warn('[Student] 鎖定狀態檢查失敗', e); }
-    }
-    const ok = await submitAnswerRaw(answer);
-    if (ok === true) await awardSubmitPointsV261(studentName);
-    return ok === true;
-}
-
-function updateStudentLockBannerV261() {
-    const b = document.getElementById('student-grading-lock-banner');
-    if (b) b.classList.toggle('hidden', !(gradingLocked && currentRole === 'student' && currentInteractionMode && currentInteractionMode !== 'waiting'));
-}
-
-// ---------- 積分與分組：監聽 ----------
-function listenToScoresV261() {
-    if (!classroomCode) return;
-    if (scoresUnsubscribe && scoresListenerCode === classroomCode) return;
-    if (scoresUnsubscribe) scoresUnsubscribe();
-    scoresListenerCode = classroomCode;
-    scoresUnsubscribe = onSnapshot(scoresColRefV261(), (snap) => {
-        const prev = scoresCache;
-        const next = {};
-        snap.forEach(d => { next[d.id] = d.data(); });
-        scoresCache = next;
-        onScoresChangedV261(prev);
-    }, (err) => console.error('[Scores] 監聽失敗', err));
-}
-function listenToScoringConfigV261() {
-    if (!classroomCode) return;
-    if (scoringCfgUnsubscribe && scoringCfgListenerCode === classroomCode) return;
-    if (scoringCfgUnsubscribe) scoringCfgUnsubscribe();
-    scoringCfgListenerCode = classroomCode;
-    scoringCfgUnsubscribe = onSnapshot(scoringCfgRefV261(), (snap) => {
-        scoringConfig = normalizeScoringConfig(snap.exists() ? snap.data() : {});
-        onScoresChangedV261(scoresCache);
-    }, (err) => console.error('[ScoringCfg] 監聽失敗', err));
-}
-function stopScoringListenersV261() {
-    if (scoresUnsubscribe) { scoresUnsubscribe(); scoresUnsubscribe = null; }
-    if (scoringCfgUnsubscribe) { scoringCfgUnsubscribe(); scoringCfgUnsubscribe = null; }
-    scoresListenerCode = null; scoringCfgListenerCode = null;
-    scoresCache = {};
-    scoringConfig = normalizeScoringConfig({});
-}
-
-/** 積分快照更新後的統一刷新入口（老師端 / 學生端） */
-function onScoresChangedV261(prev) {
-    if (currentRole === 'teacher' && classroomCode) {
-        if (typeof updateStudentStatusList === 'function') updateStudentStatusList();
-        if (!document.getElementById('leaderboard-modal').classList.contains('hidden')) renderLeaderboardV261();
-        if (!document.getElementById('scoring-settings-modal').classList.contains('hidden')) renderGroupManageListV261();
-        if (!document.getElementById('score-manage-modal').classList.contains('hidden')) renderScoreManageBodyV261();
-        refreshResponseChipsV261();
-    }
-    if (currentRole === 'student' && studentName) {
-        const mine = scoresCache[studentName];
-        const was = prev && prev[studentName];
-        if (mine && was) detectOwnScoreFloatsV261(was, mine);
-        if (!views.studentGroup.classList.contains('hidden')) renderGroupPickButtonsV261();
-        updateStudentScoreBarV261();
-    }
-}
-
-// ---------- 小組計分（方案B：人數加權補正 / 平均分 / 總分） ----------
-function computeGroupStatsV261() {
-    const c = scoringConfig;
-    const stats = Array.from({ length: c.groupCount }, (_, i) => ({ idx: i, name: c.groupNames[i], color: c.groupColors[i], count: 0, total: 0, score: 0, factor: 0 }));
-    Object.values(scoresCache).forEach(d => {
-        if (typeof d.group === 'number' && d.group >= 0 && d.group < c.groupCount) {
-            stats[d.group].count++;
-            stats[d.group].total += personalTotalV261(d);
-        }
-    });
-    const maxCount = Math.max(0, ...stats.map(s => s.count));
-    stats.forEach(s => {
-        if (s.count === 0) return;
-        if (c.groupMethod === 'weighted') { s.factor = maxCount / s.count; s.score = s.total * s.factor; }
-        else if (c.groupMethod === 'average') { s.factor = 1; s.score = s.total / s.count; }
-        else { s.factor = 1; s.score = s.total; }
-    });
-    return stats;
-}
-
-// ---------- 學生：分組選擇與入班 ----------
-async function resolveStudentGroupV261(name) {
-    try { const cs = await getDoc(scoringCfgRefV261()); scoringConfig = normalizeScoringConfig(cs.exists() ? cs.data() : {}); } catch (e) { console.warn(e); }
-    let g = null;
-    try {
-        const sd = await getDoc(scoreDocRefV261(name));
-        if (sd.exists() && typeof sd.data().group === 'number') g = sd.data().group;
-    } catch (e) { console.warn(e); }
-    if (g !== null) return { needPick: false, group: g };
-    return { needPick: scoringConfig.groupEnabled === true, group: null };
-}
-async function enterGroupPickV261() {
-    listenToScoresV261(); listenToScoringConfigV261();
-    showView('studentGroup');
-    if (groupPickPresenceUnsub) groupPickPresenceUnsub();
-    groupPickPresenceUnsub = onSnapshot(collection(db, 'artifacts', baseAppId, 'public', 'data', 'classrooms', classroomCode, 'presence'), (snap) => {
-        studentPresenceNames = [];
-        snap.forEach(d => studentPresenceNames.push(d.data().name));
-        renderGroupPickButtonsV261();
-    }, (err) => console.error('[GroupPick] 監聽失敗', err));
-    renderGroupPickButtonsV261();
-}
-function renderGroupPickButtonsV261() {
-    const box = document.getElementById('student-group-buttons');
-    if (!box) return;
-    const c = scoringConfig;
-    const counts = Array(c.groupCount).fill(0);
-    studentPresenceNames.forEach(n => {
-        if (n === studentName) return;
-        const d = scoresCache[n];
-        if (d && typeof d.group === 'number' && d.group < c.groupCount) counts[d.group]++;
-    });
-    box.innerHTML = Array.from({ length: c.groupCount }, (_, i) =>
-        `<button class="group-pick-btn rounded-xl shadow-lg text-white font-bold py-6 px-4 hover:scale-105 transition" style="background:${escHtmlV261(c.groupColors[i])}" data-group="${i}">
-            <div class="text-2xl">${escHtmlV261(c.groupNames[i])}</div>
-            <div class="text-sm opacity-90 mt-1">目前 ${counts[i]} 人</div>
-         </button>`).join('');
-}
-async function chooseStudentGroupV261(i) {
-    if (!studentName || !classroomCode) return;
-    await ensureScoreDocV261(studentName, i);
-    if (groupPickPresenceUnsub) { groupPickPresenceUnsub(); groupPickPresenceUnsub = null; }
-    await finalizeStudentEntryV261();
-}
-/** 正式進入教室：監聽互動模式、建立積分文件、寫入在線名單 */
-async function finalizeStudentEntryV261() {
-    listenToScoresV261(); listenToScoringConfigV261();
-    await ensureScoreDocV261(studentName, undefined);
-    listenToInteractionMode();
-    listenToPeerReviewStatus();
-    showView('studentWaiting');
-    const presenceRef = doc(db, 'artifacts', baseAppId, 'public', 'data', 'classrooms', classroomCode, 'presence', userId);
-    await setDoc(presenceRef, { name: studentName, timestamp: new Date() }, { merge: true });
-    updateStudentScoreBarV261();
-}
-
-// ---------- 學生端：常駐積分列與浮動提示 ----------
-function updateStudentScoreBarV261() {
-    const bar = document.getElementById('student-score-bar');
-    if (!bar) return;
-    const inRoom = currentRole === 'student' && studentName && classroomCode &&
-        (!views.studentWaiting.classList.contains('hidden') || !views.studentInteraction.classList.contains('hidden') || !views.studentPeerReview.classList.contains('hidden'));
-    bar.classList.toggle('hidden', !inRoom);
-    document.body.classList.toggle('has-score-bar', !!inRoom);
-    if (!inRoom) return;
-    const d = scoresCache[studentName];
-    document.getElementById('ssb-name').textContent = studentName;
-    document.getElementById('ssb-total').textContent = scoringConfig.enabled ? fmtScoreV261(personalTotalV261(d)) : '—';
-    const gChip = document.getElementById('ssb-group');
-    const gWrap = document.getElementById('ssb-group-wrap');
-    const g = (d && typeof d.group === 'number' && scoringConfig.groupEnabled && d.group < scoringConfig.groupCount) ? d.group : null;
-    if (g !== null) {
-        const st = computeGroupStatsV261()[g];
-        gChip.textContent = scoringConfig.groupNames[g];
-        gChip.style.background = scoringConfig.groupColors[g];
-        gChip.classList.remove('hidden');
-        gWrap.classList.remove('hidden');
-        gWrap.innerHTML = `🏷️ 小組 <b id="ssb-group-score" class="text-indigo-600 text-lg">${fmtScoreV261(st.score)}</b> 分 <span class="text-xs text-gray-500">（原始 ${fmtScoreV261(st.total)}｜${st.count} 人${st.count ? `｜×${st.factor.toFixed(2)}` : ''}）</span>`;
-    } else {
-        gChip.classList.add('hidden');
-        gWrap.classList.add('hidden');
-    }
-}
-function showScoreFloatV261(text, neg) {
-    const layer = document.getElementById('score-float-layer');
-    if (!layer) return;
-    const el = document.createElement('div');
-    el.className = 'score-float' + (neg ? ' neg' : '');
-    el.style.left = '50%';
-    el.textContent = text;
-    layer.appendChild(el);
-    setTimeout(() => el.remove(), 1700);
-}
-function detectOwnScoreFloatsV261(was, now) {
-    if (!scoringConfig.enabled) return;
-    const dSub = (now.submitPts || 0) - (was.submitPts || 0);
-    const dCor = (now.correctPts || 0) - (was.correctPts || 0);
-    const dMan = (now.manualPts || 0) - (was.manualPts || 0);
-    const total = dSub + dCor + dMan;
-    if (total === 0) return;
-    const parts = [];
-    if (dSub) parts.push(`作答 ${dSub > 0 ? '+' : ''}${dSub}`);
-    if (dCor) parts.push(`答對 ${dCor > 0 ? '+' : ''}${dCor}`);
-    if (dMan) parts.push(`老師 ${dMan > 0 ? '+' : ''}${dMan}`);
-    showScoreFloatV261(`${total > 0 ? '+' : ''}${total} 分！`, total < 0);
-    if (parts.length > 1) setTimeout(() => showScoreFloatV261(parts.join('　'), total < 0), 900);
-}
-
-// ---------- 老師端：個別 / 小組手動加減分 ----------
-async function adjustManualV261(name, delta) {
-    if (!classroomCode || !name || !delta) return;
-    const ref = scoreDocRefV261(name);
-    await runTransaction(db, async (tx) => {
-        const snap = await tx.get(ref);
-        const d = snap.exists() ? { ...defaultScoreDocV261(name), ...snap.data() } : defaultScoreDocV261(name);
-        tx.set(ref, { ...d, name, manualPts: (d.manualPts || 0) + delta });
-    });
-}
-async function applyGroupDeltaV261(idx, delta) {
-    const names = Object.keys(scoresCache).filter(n => scoresCache[n].group === idx);
-    if (!names.length) return showMessage('該組目前沒有成員', 'info');
-    await Promise.all(names.map(n => adjustManualV261(n, delta)));
-    showMessage(`${scoringConfig.groupNames[idx]}：每位成員 ${delta > 0 ? '+' : ''}${delta} 分`, 'success');
-}
-async function handleLbActV261(btn) {
-    const kind = btn.dataset.kind, delta = btn.dataset.delta;
-    if (delta === 'custom') {
-        scoreManageTarget = kind === 'group' ? { type: 'group', idx: Number(btn.dataset.idx) } : { type: 'student', name: btn.dataset.name };
-        return openScoreManageV261();
-    }
-    const d = Number(delta);
-    if (kind === 'group') await applyGroupDeltaV261(Number(btn.dataset.idx), d);
-    else await adjustManualV261(btn.dataset.name, d);
-}
-function openScoreManageV261() {
-    if (!scoreManageTarget) return;
-    const t = scoreManageTarget;
-    document.getElementById('score-manage-title').textContent = t.type === 'group' ? `${scoringConfig.groupNames[t.idx]}（小組，每位成員同加減）` : `${t.name} 的積分`;
-    renderScoreManageBodyV261();
-    document.getElementById('score-manage-modal').classList.remove('hidden');
-}
-function renderScoreManageBodyV261() {
-    const t = scoreManageTarget, body = document.getElementById('score-manage-body');
-    if (!t || !body) return;
-    if (t.type === 'group') {
-        const st = computeGroupStatsV261()[t.idx];
-        if (!st) { body.innerHTML = '<p class="text-gray-500">組別不存在</p>'; return; }
-        body.innerHTML = `<div class="text-center text-gray-700 space-y-1">
-            <p>人數：<b>${st.count}</b>｜原始總分：<b>${fmtScoreV261(st.total)}</b></p>
-            <p>倍率：<b>×${st.count ? st.factor.toFixed(2) : '-'}</b>｜小組分數：<b class="text-indigo-600">${fmtScoreV261(st.score)}</b></p>
-            <p class="text-xs text-gray-500">+/- 會套用到每位成員的手動加減分</p></div>`;
-        return;
-    }
-    const d = scoresCache[t.name] || defaultScoreDocV261(t.name);
-    const g = (typeof d.group === 'number' && d.group < scoringConfig.groupCount) ? scoringConfig.groupNames[d.group] : '未分組';
-    body.innerHTML = `<div class="grid grid-cols-2 gap-2 text-sm text-gray-700">
-        <div class="bg-gray-50 rounded p-2">組別：<b>${escHtmlV261(g)}</b></div>
-        <div class="bg-gray-50 rounded p-2">個人總分：<b class="text-amber-600">${fmtScoreV261(personalTotalV261(d))}</b></div>
-        <div class="bg-gray-50 rounded p-2">送出答案分：<b>${d.submitPts || 0}</b></div>
-        <div class="bg-gray-50 rounded p-2">答對加分：<b>${d.correctPts || 0}</b></div>
-        <div class="bg-gray-50 rounded p-2">手動加減：<b>${d.manualPts || 0}</b></div>
-        <div class="bg-gray-50 rounded p-2">作答 / 答對：<b>${d.attempts || 0} / ${d.correctCount || 0}</b></div></div>`;
-}
-async function applyScoreManageDeltaV261(delta) {
-    if (!scoreManageTarget) return;
-    if (scoreManageTarget.type === 'group') await applyGroupDeltaV261(scoreManageTarget.idx, delta);
-    else await adjustManualV261(scoreManageTarget.name, delta);
-}
-async function setStudentGroupV261(name, group) {
-    const ref = scoreDocRefV261(name);
-    await runTransaction(db, async (tx) => {
-        const snap = await tx.get(ref);
-        const d = snap.exists() ? { ...defaultScoreDocV261(name), ...snap.data() } : defaultScoreDocV261(name);
-        tx.set(ref, { ...d, name, group });
-    });
-}
-
-// ---------- 教室清空 / 重置 ----------
-async function clearScoringDataV261(code) {
-    const snap = await getDocs(collection(db, 'artifacts', baseAppId, 'public', 'data', 'classrooms', code, 'scores'));
-    await Promise.all(snap.docs.map(d => deleteDoc(d.ref)));
-    await deleteDoc(doc(db, 'artifacts', baseAppId, 'public', 'data', 'classrooms', code, 'settings', 'scoring')).catch(() => {});
-}
-async function resetAllScoresV261() {
-    if (!classroomCode) return;
-    const names = Object.keys(scoresCache);
-    if (!confirm('確定要重置全部積分？\n將清空：個人積分、作答/答對次數、手動加減分與回合紀錄。\n（學生姓名與組別會保留）')) return;
-    if (!confirm('最後確認：重置後無法復原，確定要重置嗎？')) return;
-    try {
-        const batch = writeBatch(db);
-        names.forEach(n => {
-            const d = scoresCache[n];
-            const keepRound = (currentRoundId && d.rounds && d.rounds[currentRoundId] && d.rounds[currentRoundId].s !== undefined) ? { [currentRoundId]: { s: d.rounds[currentRoundId].s } } : {};
-            batch.set(scoreDocRefV261(n), { ...defaultScoreDocV261(n), rounds: keepRound, group: (typeof d.group === 'number' ? d.group : null) });
-        });
-        const respSnap = await getDocs(collection(db, 'artifacts', baseAppId, 'public', 'data', 'classrooms', classroomCode, 'studentResponses'));
-        respSnap.forEach(s => { if (s.data().markedCorrect) batch.update(s.ref, { markedCorrect: false }); });
-        await batch.commit();
-        showMessage('全部積分已重置（組別保留）', 'success');
-    } catch (e) { console.error('[Score] 重置失敗', e); showMessage('重置失敗，請檢查網路。', 'error'); }
-}
-
-// ---------- 匯出 CSV（UTF-8 BOM） ----------
-function csvCellV261(v) { const s = String(v ?? ''); return /[",\r\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s; }
-function exportScoresCsvV261() {
-    const names = Object.keys(scoresCache).sort((a, b) => a.localeCompare(b, 'zh-Hant'));
-    if (!names.length) return showMessage('目前沒有積分資料可匯出', 'info');
-    const c = scoringConfig, stats = computeGroupStatsV261();
-    const rows = [['學生姓名', '組別', '作答次數', '答對次數', '送出答案分', '答對加分', '手動加減分', '個人總分', '小組分數', '小組原始總分', '小組人數', '小組倍率']];
-    names.forEach(n => {
-        const d = scoresCache[n];
-        const valid = typeof d.group === 'number' && d.group < c.groupCount;
-        const st = valid ? stats[d.group] : null;
-        rows.push([n, valid ? c.groupNames[d.group] : '未分組', d.attempts || 0, d.correctCount || 0, d.submitPts || 0, d.correctPts || 0, d.manualPts || 0,
-            personalTotalV261(d), st ? fmtScoreV261(st.score) : '', st ? fmtScoreV261(st.total) : '', st ? st.count : '', st && st.count ? st.factor.toFixed(2) : '']);
-    });
-    rows.push([]);
-    rows.push(['小組彙總']);
-    rows.push(['組名', '人數', '原始總分', '小組分數', '倍率']);
-    stats.forEach(s => rows.push([s.name, s.count, fmtScoreV261(s.total), fmtScoreV261(s.score), s.count ? s.factor.toFixed(2) : '']));
-    const csv = '\uFEFF' + rows.map(r => r.map(csvCellV261).join(',')).join('\r\n');
-    const now = new Date(), p = n => String(n).padStart(2, '0');
-    const stamp = `${now.getFullYear()}${p(now.getMonth() + 1)}${p(now.getDate())}_${p(now.getHours())}${p(now.getMinutes())}`;
-    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
-    const link = document.createElement('a');
-    link.href = URL.createObjectURL(blob);
-    link.download = `積分_${classroomCode}_${stamp}.csv`;
-    link.style.visibility = 'hidden';
-    document.body.appendChild(link); link.click(); document.body.removeChild(link);
-    URL.revokeObjectURL(link.href);
-    showMessage('積分 CSV 已下載', 'success');
-}
-
-// ---------- 批改：鎖定 UI / 工具列 / 卡片 ----------
-function updateGradingUIV261() {
-    const ind = document.getElementById('grading-lock-indicator');
-    if (ind) ind.classList.toggle('hidden', !gradingLocked);
-    if (typeof updateTeacherPauseButtonUI === 'function') updateTeacherPauseButtonUI();
-}
-async function unlockGradingV261() {
-    gradingLocked = false; isResponsePaused = false;
-    updateGradingUIV261();
-    try {
-        await setDoc(controlRefV261(), { gradingLocked: false, isPaused: false }, { merge: true });
-        showMessage('已解鎖：學生可重新作答', 'success');
-    } catch (e) { showMessage('解鎖失敗，請檢查網路。', 'error'); }
-}
-/** 暫停／恢復按鈕：批改鎖定中點擊即解鎖（同時解除暫停） */
-async function handlePauseButtonClickV261() {
-    if (!classroomCode) return showMessage('請先開啟一個教室！', 'error');
-    if (gradingLocked) return unlockGradingV261();
-    return toggleResponsePause();
-}
-function renderGradeToolbarV261(mode) {
-    const bar = document.getElementById('grading-toolbar');
-    if (!bar) return;
-    bar.classList.toggle('hidden', !GRADABLE_MODES_V261.includes(mode));
-    const keyWrap = document.getElementById('grade-key-wrap');
-    const keyBtns = document.getElementById('grade-key-buttons');
-    keyBtns.innerHTML = '';
-    let keys = [];
-    if (mode === 'true_false') keys = ['O', 'X'];
-    else if (mode === 'multiple_choice' && !(currentMultipleChoiceQuestions && currentMultipleChoiceQuestions.length)) keys = ['1', '2', '3', '4'];
-    keys.forEach(k => {
-        const b = document.createElement('button');
-        b.className = 'btn bg-indigo-500 hover:bg-indigo-600 !w-auto text-sm h-9 px-4 py-1';
-        b.dataset.key = k;
-        b.textContent = `${k} 為正解`;
-        keyBtns.appendChild(b);
-    });
-    keyWrap.classList.toggle('hidden', keys.length === 0);
-    const hasFullKey = ['reading_comprehension', 'sequencing', 'matching'].includes(mode) ||
-        (mode === 'multiple_choice' && !!(currentMultipleChoiceQuestions && currentMultipleChoiceQuestions.length));
-    document.getElementById('grade-by-key-full-btn').classList.toggle('hidden', !hasFullKey);
-    updateGradingUIV261();
-}
-function buildGradeFooterV261(student) {
-    const marked = student.markedCorrect === true;
-    const f = document.createElement('div');
-    f.className = 'score-footer';
-    const chip = scoringConfig.enabled
-        ? `<span class="score-chip" data-chip-name="${escHtmlV261(student.name)}">⭐ ${fmtScoreV261(personalTotalV261(scoresCache[student.name]))}</span>` : '';
-    f.innerHTML = `<button class="correct-toggle-btn ${marked ? 'is-correct' : ''}" data-name="${escHtmlV261(student.name)}" data-state="${marked ? '1' : '0'}">${marked ? '✅ 已答對' : '✅ 答對'}</button>${chip}`;
-    return f;
-}
-function chipForV261(name) {
-    if (!scoringConfig.enabled) return '';
-    return `<span class="score-chip" style="font-size:.7rem">⭐${fmtScoreV261(personalTotalV261(scoresCache[name]))}</span>`;
-}
-function refreshResponseChipsV261() {
-    document.querySelectorAll('[data-chip-name]').forEach(el => {
-        el.textContent = '⭐ ' + fmtScoreV261(personalTotalV261(scoresCache[el.dataset.chipName]));
-    });
-}
-
-// ---------- 排行榜 ----------
-function openLeaderboardV261() { document.getElementById('leaderboard-modal').classList.remove('hidden'); renderLeaderboardV261(); }
-function renderPodiumV261(items) {
-    const order = [1, 0, 2];
-    const medals = ['🥇', '🥈', '🥉'], heights = [120, 92, 72], fallback = ['#fbbf24', '#94a3b8', '#d97706'];
-    return order.filter(i => items[i]).map(i => {
-        const it = items[i];
-        return `<div class="text-center">
-            <div class="text-3xl">${medals[i]}</div>
-            <div class="font-bold truncate max-w-[10rem]">${escHtmlV261(it.label)}</div>
-            <div class="w-28 rounded-t-lg mx-auto flex items-center justify-center text-white font-black text-2xl" style="height:${heights[i]}px;background:${it.color || fallback[i]}">${fmtScoreV261(it.score)}</div>
-        </div>`;
-    }).join('');
-}
-function renderLeaderboardV261() {
-    const list = document.getElementById('leaderboard-list'), pod = document.getElementById('leaderboard-podium');
-    if (!list || !pod) return;
-    const tabP = document.getElementById('lb-tab-personal'), tabG = document.getElementById('lb-tab-group');
-    tabP.className = `btn ${lbTabV261 === 'personal' ? 'bg-blue-600 hover:bg-blue-700' : 'bg-gray-500 hover:bg-gray-600'} !w-auto px-5 py-2 text-base`;
-    tabG.className = `btn ${lbTabV261 === 'group' ? 'bg-blue-600 hover:bg-blue-700' : 'bg-gray-500 hover:bg-gray-600'} !w-auto px-5 py-2 text-base`;
-    const medals = ['🥇', '🥈', '🥉'];
-    const btns = (kind, attrs) => `<div class="flex gap-1">
-        <button class="lb-act btn btn-green !w-auto px-2 py-1 text-sm" data-kind="${kind}" ${attrs} data-delta="1">+1</button>
-        <button class="lb-act btn btn-red !w-auto px-2 py-1 text-sm" data-kind="${kind}" ${attrs} data-delta="-1">-1</button>
-        <button class="lb-act btn bg-gray-500 hover:bg-gray-600 !w-auto px-2 py-1 text-sm" data-kind="${kind}" ${attrs} data-delta="custom">✏️</button></div>`;
-    if (lbTabV261 === 'group') {
-        if (!scoringConfig.groupEnabled) { pod.innerHTML = ''; list.innerHTML = '<p class="text-gray-500 text-center">尚未開啟分組（可於「計分與分組設定」開啟）</p>'; return; }
-        const sorted = [...computeGroupStatsV261()].sort((a, b) => b.score - a.score);
-        pod.innerHTML = renderPodiumV261(sorted.slice(0, 3).map(s => ({ label: s.name, score: s.score, color: s.color })));
-        list.innerHTML = sorted.map((s, i) => `<div class="lb-row flex items-center gap-3 border rounded-lg px-4 py-2 ${i < 3 ? 'bg-amber-50' : 'bg-white'}">
-            <span class="text-2xl w-10 text-center">${medals[i] || (i + 1)}</span>
-            <span class="group-chip" style="background:${escHtmlV261(s.color)}">${escHtmlV261(s.name)}</span>
-            <span class="text-sm text-gray-600 flex-1">人數 ${s.count}｜原始總分 ${fmtScoreV261(s.total)}${s.count ? `｜倍率 ×${s.factor.toFixed(2)}` : ''}</span>
-            <span class="text-2xl font-black text-indigo-600 w-20 text-right">${fmtScoreV261(s.score)}</span>
-            ${btns('group', `data-idx="${s.idx}"`)}</div>`).join('');
-        return;
-    }
-    const entries = Object.entries(scoresCache).map(([k, d]) => ({ name: k, d, total: personalTotalV261(d) }))
-        .sort((a, b) => b.total - a.total || a.name.localeCompare(b.name, 'zh-Hant'));
-    if (!entries.length) { pod.innerHTML = ''; list.innerHTML = '<p class="text-gray-500 text-center">目前還沒有學生積分資料</p>'; return; }
-    pod.innerHTML = renderPodiumV261(entries.slice(0, 3).map(e => ({ label: e.name, score: e.total })));
-    list.innerHTML = entries.map((e, i) => {
-        const valid = typeof e.d.group === 'number' && scoringConfig.groupEnabled && e.d.group < scoringConfig.groupCount;
-        return `<div class="lb-row flex items-center gap-3 border rounded-lg px-4 py-2 ${i < 3 ? 'bg-amber-50' : 'bg-white'}">
-            <span class="text-2xl w-10 text-center">${medals[i] || (i + 1)}</span>
-            <span class="font-bold text-lg flex-1 truncate">${escHtmlV261(e.name)}</span>
-            ${valid ? `<span class="group-chip" style="background:${escHtmlV261(scoringConfig.groupColors[e.d.group])}">${escHtmlV261(scoringConfig.groupNames[e.d.group])}</span>` : ''}
-            <span class="text-xs text-gray-500">答 ${e.d.attempts || 0}｜對 ${e.d.correctCount || 0}</span>
-            <span class="text-2xl font-black text-amber-600 w-16 text-right">${fmtScoreV261(e.total)}</span>
-            ${btns('student', `data-name="${escHtmlV261(e.name)}"`)}</div>`;
-    }).join('');
-}
-
-// ---------- 計分與分組設定面板 ----------
-function readScoringFormV261() {
-    const names = [], colors = [];
-    document.querySelectorAll('#group-names-container .group-name-input').forEach((el, i) => names.push(el.value.trim() || `第 ${i + 1} 組`));
-    document.querySelectorAll('#group-names-container .group-color-input').forEach(el => colors.push(el.value));
-    return normalizeScoringConfig({
-        enabled: document.getElementById('scoring-enabled-checkbox').checked,
-        submitPts: document.getElementById('score-submit-pts').value,
-        correctPts: document.getElementById('score-correct-pts').value,
-        countFeedback: document.getElementById('score-count-feedback-checkbox').checked,
-        groupEnabled: document.getElementById('group-enabled-checkbox').checked,
-        groupCount: document.getElementById('group-count-select').value,
-        groupNames: names, groupColors: colors,
-        groupMethod: document.getElementById('group-method-select').value
-    });
-}
-function renderGroupNameInputsV261(c) {
-    const box = document.getElementById('group-names-container');
-    const n = parseInt(document.getElementById('group-count-select').value, 10) || c.groupCount;
-    box.innerHTML = '';
-    for (let i = 0; i < n; i++) {
-        const row = document.createElement('div');
-        row.className = 'flex items-center gap-2';
-        row.innerHTML = `<span class="text-sm font-bold w-12">第${i + 1}組</span>
-            <input type="text" class="group-name-input border rounded p-1 flex-1" maxlength="12" value="${escHtmlV261(c.groupNames[i] || `第 ${i + 1} 組`)}">
-            <input type="color" class="group-color-input h-8 w-12 border rounded" value="${escHtmlV261(c.groupColors[i] || GROUP_PALETTE_V261[i])}">`;
-        box.appendChild(row);
-    }
-}
-function renderGroupManageListV261() {
-    const box = document.getElementById('group-manage-list');
-    if (!box) return;
-    const names = Object.keys(scoresCache).sort((a, b) => a.localeCompare(b, 'zh-Hant'));
-    if (!names.length) { box.innerHTML = '<p class="text-gray-400 text-sm">目前沒有學生資料</p>'; return; }
-    const c = scoringConfig;
-    box.innerHTML = names.map(n => {
-        const g = typeof scoresCache[n].group === 'number' ? scoresCache[n].group : -1;
-        const opts = '<option value="">未分組</option>' + Array.from({ length: c.groupCount }, (_, i) =>
-            `<option value="${i}" ${g === i ? 'selected' : ''}>${escHtmlV261(c.groupNames[i])}</option>`).join('');
-        return `<div class="flex items-center justify-between gap-2 bg-gray-50 rounded p-2 text-sm">
-            <span class="font-bold truncate">${escHtmlV261(n)}</span>
-            <select class="group-move-select border rounded p-1" data-name="${escHtmlV261(n)}">${opts}</select></div>`;
-    }).join('');
-}
-function openScoringSettingsV261() {
-    const c = scoringConfig;
-    document.getElementById('scoring-enabled-checkbox').checked = c.enabled;
-    document.getElementById('score-submit-pts').value = c.submitPts;
-    document.getElementById('score-correct-pts').value = c.correctPts;
-    document.getElementById('score-count-feedback-checkbox').checked = c.countFeedback;
-    document.getElementById('group-enabled-checkbox').checked = c.groupEnabled;
-    const sel = document.getElementById('group-count-select');
-    sel.innerHTML = '';
-    for (let n = 2; n <= 8; n++) {
-        const o = document.createElement('option');
-        o.value = n; o.textContent = `${n} 組`;
-        if (n === c.groupCount) o.selected = true;
-        sel.appendChild(o);
-    }
-    document.getElementById('group-method-select').value = c.groupMethod;
-    renderGroupNameInputsV261(c);
-    renderGroupManageListV261();
-    document.getElementById('scoring-settings-modal').classList.remove('hidden');
-}
-async function saveScoringSettingsV261() {
-    if (!classroomCode) return showMessage('請先開啟教室', 'error');
-    const cfg = readScoringFormV261();
-    try {
-        await setDoc(scoringCfgRefV261(), cfg);
-        scoringConfig = cfg;
-        const outs = Object.entries(scoresCache).filter(([, d]) => typeof d.group === 'number' && d.group >= cfg.groupCount);
-        await Promise.all(outs.map(([k]) => setStudentGroupV261(k, null)));
-        renderGroupManageListV261();
-        onScoresChangedV261(scoresCache);
-        showMessage('計分與分組設定已儲存！', 'success');
-    } catch (e) { console.error('[ScoringCfg] 儲存失敗', e); showMessage('儲存失敗，請檢查網路。', 'error'); }
-}
-
-// ---------- 事件綁定（於 setupEventListeners 內呼叫一次） ----------
-function wireV261Events() {
-    const on = (id, fn) => { const el = document.getElementById(id); if (el) el.addEventListener('click', fn); };
-    on('open-scoring-settings-btn', openScoringSettingsV261);
-    on('open-scoring-settings-monitor-btn', openScoringSettingsV261);
-    on('scoring-settings-modal-close-btn', () => closeModalV261('scoring-settings-modal'));
-    on('cancel-scoring-settings-btn', () => closeModalV261('scoring-settings-modal'));
-    on('save-scoring-settings-btn', saveScoringSettingsV261);
-    on('export-scores-csv-btn', exportScoresCsvV261);
-    on('export-scores-csv-modal-btn', exportScoresCsvV261);
-    on('reset-scores-btn', resetAllScoresV261);
-    on('reset-scores-modal-btn', resetAllScoresV261);
-    on('open-leaderboard-btn', openLeaderboardV261);
-    on('open-leaderboard-monitor-btn', openLeaderboardV261);
-    on('leaderboard-modal-close-btn', () => closeModalV261('leaderboard-modal'));
-    on('lb-tab-personal', () => { lbTabV261 = 'personal'; renderLeaderboardV261(); });
-    on('lb-tab-group', () => { lbTabV261 = 'group'; renderLeaderboardV261(); });
-    on('score-manage-modal-close-btn', () => closeModalV261('score-manage-modal'));
-    on('score-manage-custom-btn', () => {
-        const v = parseInt(document.getElementById('score-manage-custom').value, 10);
-        if (isNaN(v) || v === 0) return showMessage('請輸入非 0 的整數', 'error');
-        applyScoreManageDeltaV261(v);
-    });
-    document.querySelectorAll('[data-sm-delta]').forEach(b => b.addEventListener('click', () => applyScoreManageDeltaV261(Number(b.dataset.smDelta))));
-    document.getElementById('group-count-select').addEventListener('change', () => renderGroupNameInputsV261(readScoringFormV261()));
-    document.getElementById('group-manage-list').addEventListener('change', (e) => {
-        const sel = e.target.closest('.group-move-select');
-        if (!sel) return;
-        const v = sel.value;
-        setStudentGroupV261(sel.dataset.name, v === '' ? null : Number(v))
-            .then(() => showMessage('已調整組別，個人與小組分數已重新計算', 'success'))
-            .catch(() => showMessage('換組失敗，請檢查網路。', 'error'));
-    });
-    document.getElementById('leaderboard-list').addEventListener('click', (e) => {
-        const b = e.target.closest('.lb-act');
-        if (b) handleLbActV261(b);
-    });
-    document.getElementById('online-student-list').addEventListener('click', (e) => {
-        const it = e.target.closest('.student-status-item');
-        if (!it || !it.dataset.name) return;
-        scoreManageTarget = { type: 'student', name: it.dataset.name };
-        openScoreManageV261();
-    });
-    document.getElementById('student-responses-container').addEventListener('click', (e) => {
-        const b = e.target.closest('.correct-toggle-btn');
-        if (!b) return;
-        onToggleCorrectClickV261(b.dataset.name, b.dataset.state !== '1');
-    });
-    on('grade-all-correct-btn', () => batchMarkV261(allStudentResponses.map(s => ({ name: s.name, want: true }))));
-    on('grade-clear-all-btn', () => batchMarkV261(allStudentResponses.map(s => ({ name: s.name, want: false }))));
-    on('grade-by-key-full-btn', () => batchMarkV261(allStudentResponses.map(s => ({ name: s.name, want: isFullyCorrectV261(s) }))));
-    document.getElementById('grade-key-buttons').addEventListener('click', (e) => {
-        const b = e.target.closest('[data-key]');
-        if (!b) return;
-        batchMarkV261(allStudentResponses.map(s => ({ name: s.name, want: String(s.answer) === b.dataset.key })));
-    });
-    document.getElementById('student-group-buttons').addEventListener('click', (e) => {
-        const b = e.target.closest('.group-pick-btn');
-        if (b) chooseStudentGroupV261(Number(b.dataset.group));
-    });
-    if (scoreBarTimer) clearInterval(scoreBarTimer);
-    scoreBarTimer = setInterval(updateStudentScoreBarV261, 1000);
-}
-
-// --- Start Application ---
+        // --- Start Application ---
         initialize();
         setupEventListeners(); // Call setupEventListeners only once here.
 
