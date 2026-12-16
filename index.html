@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>剛好學：課堂互動V2.5(阿翰plus2.6.1)</title>
+    <title>剛好學：課堂互動V2.6.3(阿翰plus2.6.3)</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1254,7 +1254,7 @@
                 <p class="text-xs">App ID: <span id="app-id-display"></span> &nbsp;&bull;&nbsp; User ID: <span id="user-id-display"></span></p>
                 <div class="mt-2">
                     <a href="https://kentxchang.blogspot.tw" target="_blank" rel="noopener noreferrer" class="made-by-text !bg-white/50 !text-indigo-600 hover:!bg-white">
-                       Made by 阿剛老師V2.5(阿翰plus2.6.1)
+                       Made by 阿剛老師V2.6.3(阿翰plus2.6.3)
                     </a>
                 </div>
             </div>
@@ -2504,7 +2504,7 @@
         // Import Firebase SDK functions.
         import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
         import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js"; // Added signOut
-        import { initializeFirestore, getFirestore, doc, setDoc, onSnapshot, collection, deleteDoc, getDoc, getDocs, updateDoc, writeBatch, runTransaction } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+        import { initializeFirestore, doc, setDoc, onSnapshot, collection, deleteDoc, getDoc, getDocs, updateDoc, writeBatch, runTransaction, disableNetwork, enableNetwork } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
         // --- Global Variables ---
 		// === v2.5.6 新增：雲教室截圖小工具全域變數 ===
@@ -2531,7 +2531,7 @@
 
         const app = initializeApp(firebaseConfig);
         const auth = getAuth(app); 
-        // v2.6.2：自動偵測長輪詢，降低學校網路/平板串流靜默中斷的機率
+        // v2.6.3：自動偵測長輪詢，減少平板/學校網路下串流假死的機率
         const db = initializeFirestore(app, { experimentalAutoDetectLongPolling: true });
 
         // Use __app_id for the base Firestore path.
@@ -3891,62 +3891,98 @@ function updateStudentStatusList() {
         /**
          * (Student) Listens for changes in the teacher's interaction mode and switches the student interface accordingly.
          */
-        // ===== v2.6.2 學生端指令接收強化 =====
-        const CONTROL_POLL_MS = 5000;      // 備援輪詢間隔（毫秒）
-        let controlPollTimer = null;
-        let controlRelistenTimer = null;
-        let lastControlSig = null;         // 最近一次已套用的 control 文件內容簽章
-        let controlHandlerV262 = null;     // 目前的指令處理函式（供備援輪詢呼叫）
-        let quickAnswerRespUnsub = null;   // 搶答回應監聽的取消函式（避免重複掛監聽）
+        // ===== v2.6.3 學生端自救同步（無輪詢，由學生自行按鈕或事件觸發）=====
+        let controlHandlerV263 = null;     // 目前的指令處理函式
+        let peerReviewStatusUnsub = null;  // 互評狀態監聽的取消函式
+        let quickAnswerRespUnsub = null;   // 搶答回應監聽的取消函式
+        let resyncBusyV263 = false;
+        let syncToastTimer = null;
 
-        function controlSigV262(snap) {
-            if (!snap || !snap.exists()) return 'NONE';
-            try { return JSON.stringify(snap.data()); } catch (e) { return 'ERR' + Date.now(); }
+        function showSyncToastV263(text, type = 'info') {
+            let t = document.getElementById('student-sync-toast');
+            if (!t) {
+                t = document.createElement('div');
+                t.id = 'student-sync-toast';
+                t.style.cssText = 'position:fixed;left:50%;bottom:92px;transform:translateX(-50%);z-index:980;padding:8px 16px;border-radius:9999px;color:#fff;font-size:15px;font-weight:700;box-shadow:0 4px 12px rgba(0,0,0,.25);display:none;max-width:90vw;text-align:center;';
+                document.body.appendChild(t);
+            }
+            const colors = { info: '#2563eb', success: '#16a34a', error: '#dc2626' };
+            t.style.background = colors[type] || colors.info;
+            t.textContent = text;
+            t.style.display = 'block';
+            clearTimeout(syncToastTimer);
+            syncToastTimer = setTimeout(() => { t.style.display = 'none'; }, 3500);
         }
 
-        /** 備援輪詢：即時串流若沉默，主動向伺服器讀取；內容有變才套用 */
-        async function pollControlV262() {
-            if (currentRole !== 'student' || !classroomCode || !controlHandlerV262) return;
-            if (document.visibilityState !== 'visible') return;
+        function ensureSyncButtonV263() {
+            let b = document.getElementById('student-sync-btn');
+            if (!b) {
+                b = document.createElement('button');
+                b.id = 'student-sync-btn';
+                b.type = 'button';
+                b.innerHTML = '🔄 同步';
+                b.style.cssText = 'position:fixed;right:16px;bottom:16px;z-index:980;padding:12px 20px;border:none;border-radius:14px;background:#0ea5e9;color:#fff;font-size:18px;font-weight:800;box-shadow:0 6px 16px rgba(0,0,0,.3);cursor:pointer;';
+                b.addEventListener('click', () => resyncStudentV263(true));
+                document.body.appendChild(b);
+            }
+            b.style.display = 'block';
+        }
+
+        function hideSyncButtonV263() {
+            const b = document.getElementById('student-sync-btn');
+            if (b) b.style.display = 'none';
+        }
+
+        /**
+         * 學生端同步：重建 Firebase 連線 → 重掛所有監聽 → 立即讀取最新指令並套用 → 重新登記在線狀態
+         * @param {boolean} manual - true 表示學生按鈕觸發（會顯示提示）；false 為切回前景/網路恢復自動觸發（僅失敗時提示）
+         */
+        async function resyncStudentV263(manual = false) {
+            const say = (text, type) => { if (manual || type === 'error') showSyncToastV263(text, type); };
+            if (currentRole !== 'student' || !classroomCode || !studentName) {
+                if (manual) showSyncToastV263('尚未進入教室，請先輸入教室代碼與姓名', 'info');
+                return;
+            }
+            if (resyncBusyV263) return;
+            resyncBusyV263 = true;
+            say('同步中，請稍候…', 'info');
             try {
-                const ref = doc(db, 'artifacts', baseAppId, 'public', 'data', 'classrooms', classroomCode, 'settings', 'control');
-                const snap = await getDoc(ref);
-                const sig = controlSigV262(snap);
-                if (sig === lastControlSig) return;
-                lastControlSig = sig;
-                console.log('[Student] 備援輪詢偵測到新指令，套用中');
-                await controlHandlerV262(snap);
+                // 1) 重建與 Firebase 的連線（不需重新整理頁面、不需重新輸入教室與姓名）
+                await disableNetwork(db);
+                await enableNetwork(db);
+
+                // 2) 重新掛上各項監聽
+                stopScoringListenersV261();
+                listenToScoresV261();
+                listenToScoringConfigV261();
+                listenToInteractionMode();
+                listenToPeerReviewStatus();
+
+                // 3) 立即讀取伺服器上的最新指令並套用（不必等其他學生操作）
+                const controlRef = doc(db, 'artifacts', baseAppId, 'public', 'data', 'classrooms', classroomCode, 'settings', 'control');
+                const snap = await getDoc(controlRef);
+                if (controlHandlerV263) await controlHandlerV263(snap);
+
+                // 4) 重新登記在線狀態（老師端名單與分組人數用）
+                const presenceRef = doc(db, 'artifacts', baseAppId, 'public', 'data', 'classrooms', classroomCode, 'presence', userId);
+                await setDoc(presenceRef, { name: studentName, timestamp: new Date() }, { merge: true });
+                updateStudentScoreBarV261();
+
+                const time = new Date().toLocaleTimeString('zh-TW', { hour12: false, timeZone: 'Asia/Taipei' });
+                say(`✅ 已同步（${time}）`, 'success');
             } catch (e) {
-                console.warn('[Student] 備援輪詢失敗', e);
+                console.error('[Student] 同步失敗', e);
+                say('同步失敗，請確認網路後再按一次「🔄 同步」', 'error');
+            } finally {
+                resyncBusyV263 = false;
             }
         }
 
-        function startControlPollV262() {
-            if (controlPollTimer) clearInterval(controlPollTimer);
-            controlPollTimer = setInterval(pollControlV262, CONTROL_POLL_MS);
-        }
-
-        /** 監聽出錯時（網路中斷等），延遲後自動重建監聽，不再永久失聯 */
-        function scheduleControlRelistenV262(delay = 3000) {
-            clearTimeout(controlRelistenTimer);
-            controlRelistenTimer = setTimeout(() => {
-                if (currentRole === 'student' && classroomCode) {
-                    console.warn('[Student] 重新建立指令監聽');
-                    listenToInteractionMode();
-                }
-            }, delay);
-        }
-
-        /** 平板喚醒、切回分頁、Wi-Fi 重連時，立即重建監聽並同步一次 */
-        function resyncStudentV262() {
-            if (currentRole !== 'student' || !classroomCode) return;
-            listenToInteractionMode();
-            pollControlV262();
-        }
+        // 切回前景（平板喚醒、切換 App 回來）與網路恢復時，自動同步一次（不輪詢）
         document.addEventListener('visibilitychange', () => {
-            if (document.visibilityState === 'visible') resyncStudentV262();
+            if (document.visibilityState === 'visible') resyncStudentV263(false);
         });
-        window.addEventListener('online', resyncStudentV262);
+        window.addEventListener('online', () => resyncStudentV263(false));
 
         function listenToInteractionMode() {
             // Use classroomCode in the Firestore path
@@ -3954,7 +3990,6 @@ function updateStudentStatusList() {
             // Ensure only one interaction mode listener is active for the student
             if (interactionModeUnsubscribe) interactionModeUnsubscribe(); 
 
-            lastControlSig = null;
             const controlHandler = async (docSnap) => {
                 const studentPauseOverlay = document.getElementById('student-pause-overlay');
                 const interactionMultipleChoice = document.getElementById('interaction-multiple-choice'); // Get the MC container
@@ -3965,7 +4000,7 @@ function updateStudentStatusList() {
                     classroomCode = null; // Clear student's classroom code
                     studentName = null; // Clear student's name
                     document.getElementById('user-id-display').textContent = userId; // Reset user ID display
-                    showMessage('老師已結束課程，請重新選擇角色。', 'info');
+                    showMessage('老師已結束課程，請重新選擇角色。', 'info'); hideSyncButtonV263();
                     stopScoringListenersV261(); gradingLocked = false; currentRoundId = null; updateStudentScoreBarV261();
                     showView('entry'); // Go back to the initial entry screen
                     // Unsubscribe from student responses and presence if they were active
@@ -4097,17 +4132,13 @@ function updateStudentStatusList() {
                     }
                 }
             };
-            controlHandlerV262 = controlHandler;
-            startControlPollV262();
-            interactionModeUnsubscribe = onSnapshot(controlRef, (docSnap) => {
-                lastControlSig = controlSigV262(docSnap);
-                controlHandler(docSnap);
-            }, (error) => {
+            controlHandlerV263 = controlHandler;
+            interactionModeUnsubscribe = onSnapshot(controlRef, (docSnap) => { controlHandler(docSnap); }, (error) => {
                 console.error("[Student] Error listening to interaction mode:", error);
                 // This error might indicate a network issue or permission denied, not necessarily class end.
                 // So, keep the student in waiting view or current view, and just show an error.
                 showMessage("無法接收老師指令，請檢查網路連線。", "error");
-                scheduleControlRelistenV262();
+                showSyncToastV263('連線異常：請按右下角「🔄 同步」', 'error');
             });
         }
         
@@ -8017,7 +8048,8 @@ function updateStudentStatusList() {
             if (!classroomCode) return;
             
             const peerReviewRef = doc(db, 'artifacts', baseAppId, 'public', 'data', 'classrooms', classroomCode, 'settings', 'peerReview');
-            onSnapshot(peerReviewRef, (doc) => {
+            if (peerReviewStatusUnsub) peerReviewStatusUnsub();
+            peerReviewStatusUnsub = onSnapshot(peerReviewRef, (doc) => {
                 if (doc.exists() && doc.data().active) {
                     const data = doc.data();
                     if (currentRole === 'student') {
@@ -9997,6 +10029,7 @@ async function finalizeStudentEntryV261() {
     listenToInteractionMode();
     listenToPeerReviewStatus();
     showView('studentWaiting');
+    ensureSyncButtonV263();
     const presenceRef = doc(db, 'artifacts', baseAppId, 'public', 'data', 'classrooms', classroomCode, 'presence', userId);
     await setDoc(presenceRef, { name: studentName, timestamp: new Date() }, { merge: true });
     updateStudentScoreBarV261();
