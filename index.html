@@ -2504,7 +2504,7 @@
         // Import Firebase SDK functions.
         import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
         import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js"; // Added signOut
-        import { getFirestore, doc, setDoc, onSnapshot, collection, deleteDoc, getDoc, getDocs, updateDoc, writeBatch, runTransaction } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+        import { initializeFirestore, getFirestore, doc, setDoc, onSnapshot, collection, deleteDoc, getDoc, getDocs, updateDoc, writeBatch, runTransaction } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
         // --- Global Variables ---
 		// === v2.5.6 新增：雲教室截圖小工具全域變數 ===
@@ -2531,7 +2531,8 @@
 
         const app = initializeApp(firebaseConfig);
         const auth = getAuth(app); 
-        const db = getFirestore(app);
+        // v2.6.2：自動偵測長輪詢，降低學校網路/平板串流靜默中斷的機率
+        const db = initializeFirestore(app, { experimentalAutoDetectLongPolling: true });
 
         // Use __app_id for the base Firestore path.
         const baseAppId = typeof __app_id !== 'undefined' ? __app_id : 'default-classroom-app';
@@ -2728,6 +2729,7 @@ async function geminiFetch(payload, key) {
          * @param {boolean} [isResumingFromPause=false] - True if this is part of resuming from a paused state.
          */
         function showInteractionUI(mode, isResumingFromPause = false) {
+             if (quickAnswerRespUnsub && mode !== 'quick_answer') { quickAnswerRespUnsub(); quickAnswerRespUnsub = null; }
              Object.values(interactionUIs).forEach(ui => ui.classList.add('hidden'));
              // Clear URL dispatch content if switching to another mode
              if (mode !== 'url_dispatch' && interactionUIs.url_dispatch) {
@@ -3889,13 +3891,71 @@ function updateStudentStatusList() {
         /**
          * (Student) Listens for changes in the teacher's interaction mode and switches the student interface accordingly.
          */
+        // ===== v2.6.2 學生端指令接收強化 =====
+        const CONTROL_POLL_MS = 5000;      // 備援輪詢間隔（毫秒）
+        let controlPollTimer = null;
+        let controlRelistenTimer = null;
+        let lastControlSig = null;         // 最近一次已套用的 control 文件內容簽章
+        let controlHandlerV262 = null;     // 目前的指令處理函式（供備援輪詢呼叫）
+        let quickAnswerRespUnsub = null;   // 搶答回應監聽的取消函式（避免重複掛監聽）
+
+        function controlSigV262(snap) {
+            if (!snap || !snap.exists()) return 'NONE';
+            try { return JSON.stringify(snap.data()); } catch (e) { return 'ERR' + Date.now(); }
+        }
+
+        /** 備援輪詢：即時串流若沉默，主動向伺服器讀取；內容有變才套用 */
+        async function pollControlV262() {
+            if (currentRole !== 'student' || !classroomCode || !controlHandlerV262) return;
+            if (document.visibilityState !== 'visible') return;
+            try {
+                const ref = doc(db, 'artifacts', baseAppId, 'public', 'data', 'classrooms', classroomCode, 'settings', 'control');
+                const snap = await getDoc(ref);
+                const sig = controlSigV262(snap);
+                if (sig === lastControlSig) return;
+                lastControlSig = sig;
+                console.log('[Student] 備援輪詢偵測到新指令，套用中');
+                await controlHandlerV262(snap);
+            } catch (e) {
+                console.warn('[Student] 備援輪詢失敗', e);
+            }
+        }
+
+        function startControlPollV262() {
+            if (controlPollTimer) clearInterval(controlPollTimer);
+            controlPollTimer = setInterval(pollControlV262, CONTROL_POLL_MS);
+        }
+
+        /** 監聽出錯時（網路中斷等），延遲後自動重建監聽，不再永久失聯 */
+        function scheduleControlRelistenV262(delay = 3000) {
+            clearTimeout(controlRelistenTimer);
+            controlRelistenTimer = setTimeout(() => {
+                if (currentRole === 'student' && classroomCode) {
+                    console.warn('[Student] 重新建立指令監聽');
+                    listenToInteractionMode();
+                }
+            }, delay);
+        }
+
+        /** 平板喚醒、切回分頁、Wi-Fi 重連時，立即重建監聽並同步一次 */
+        function resyncStudentV262() {
+            if (currentRole !== 'student' || !classroomCode) return;
+            listenToInteractionMode();
+            pollControlV262();
+        }
+        document.addEventListener('visibilitychange', () => {
+            if (document.visibilityState === 'visible') resyncStudentV262();
+        });
+        window.addEventListener('online', resyncStudentV262);
+
         function listenToInteractionMode() {
             // Use classroomCode in the Firestore path
             const controlRef = doc(db, 'artifacts', baseAppId, 'public', 'data', 'classrooms', classroomCode, 'settings', 'control');
             // Ensure only one interaction mode listener is active for the student
             if (interactionModeUnsubscribe) interactionModeUnsubscribe(); 
 
-            interactionModeUnsubscribe = onSnapshot(controlRef, async (docSnap) => {
+            lastControlSig = null;
+            const controlHandler = async (docSnap) => {
                 const studentPauseOverlay = document.getElementById('student-pause-overlay');
                 const interactionMultipleChoice = document.getElementById('interaction-multiple-choice'); // Get the MC container
 
@@ -4036,11 +4096,18 @@ function updateStudentStatusList() {
                         }
                     }
                 }
+            };
+            controlHandlerV262 = controlHandler;
+            startControlPollV262();
+            interactionModeUnsubscribe = onSnapshot(controlRef, (docSnap) => {
+                lastControlSig = controlSigV262(docSnap);
+                controlHandler(docSnap);
             }, (error) => {
                 console.error("[Student] Error listening to interaction mode:", error);
                 // This error might indicate a network issue or permission denied, not necessarily class end.
                 // So, keep the student in waiting view or current view, and just show an error.
                 showMessage("無法接收老師指令，請檢查網路連線。", "error");
+                scheduleControlRelistenV262();
             });
         }
         
@@ -8409,7 +8476,8 @@ function updateStudentStatusList() {
             if (currentRole !== 'student' || currentInteractionMode !== 'quick_answer') return;
 
             const responsesRef = collection(db, 'artifacts', baseAppId, 'public', 'data', 'classrooms', classroomCode, 'studentResponses');
-            onSnapshot(responsesRef, (snapshot) => {
+            if (quickAnswerRespUnsub) quickAnswerRespUnsub();
+            quickAnswerRespUnsub = onSnapshot(responsesRef, (snapshot) => {
                 if (snapshot.empty) return;
 
                 const responses = [];
